@@ -1,0 +1,32 @@
+import sqlite3
+from pathlib import Path
+
+from app.database.schema import DATABASE_SCHEMA
+
+
+DATABASE_FILE = Path("data/mission_control.db")
+
+
+class Database:
+
+    def __init__(self):
+        DATABASE_FILE.parent.mkdir(exist_ok=True)
+
+        self.connection = sqlite3.connect(DATABASE_FILE)
+        self.connection.row_factory = sqlite3.Row
+
+    def initialize(self):
+        cursor = self.connection.cursor()
+
+        cursor.executescript(DATABASE_SCHEMA)
+
+        self.connection.commit()
+
+    def cursor(self):
+        return self.connection.cursor()
+
+    def commit(self):
+        self.connection.commit()
+
+    def close(self):
+        self.connection.close()
