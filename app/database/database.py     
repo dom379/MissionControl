@@ -4,7 +4,7 @@ from pathlib import Path
 from app.database.schema import DATABASE_SCHEMA
 
 
-DATABASE_FILE = Path("data/mission_control.db")
+from app.config import DATABASE_FILE
 
 
 class Database:
